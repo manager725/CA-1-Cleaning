@@ -4,6 +4,7 @@ Homepage for CA-1 Cleaning Inc., a family-owned window cleaning and pressure was
 
 - `index.html`: the whole page (HTML, CSS and JavaScript in one file)
 - `images/`: photos (WebP), the logo, and the social preview image (`og-image.jpg`)
+- `videos/`: the hero background video (`hero.mp4`, and `hero-mobile.mp4` for phones); the uncompressed original is kept out of Git
 
 ## Quote forms
 

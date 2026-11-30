@@ -1,2 +1,4 @@
 .vercel
 .env*
+# original, uncompressed hero video (the site uses videos/hero.mp4 and videos/hero-mobile.mp4)
+videos/CA-1 Cleaning Services Cinematic Website Hero (1).mp4
