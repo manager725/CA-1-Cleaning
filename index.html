@@ -19,7 +19,7 @@
 <link rel="canonical" href="https://ca-1cleaningservices.com/">
 <link rel="icon" type="image/png" href="images/logo.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HouseCleaningService","name":"CA-1 Cleaning Inc.","url":"https://ca-1cleaningservices.com/","logo":"https://ca-1cleaningservices.com/images/logo.png","image":"https://ca-1cleaningservices.com/images/og-image.jpg","address":{"@type":"PostalAddress","addressLocality":"San Jose","addressRegion":"CA","addressCountry":"US"},"telephone":"+1-408-646-4131","email":"Ca1cleaning@yahoo.com","openingHours":"08:00-18:00","areaServed":["San Jose","Los Gatos","Los Altos","Campbell","Saratoga","Palo Alto","Morgan Hill"],"makesOffer":["Window cleaning","Pressure washing","Solar panel cleaning","Floor cleaning","Post-construction cleaning","House cleaning"],"sameAs":["https://www.facebook.com/profile.php?id=61560507020372"]}
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"CA-1 Cleaning Inc.","url":"https://ca-1cleaningservices.com/","logo":"https://ca-1cleaningservices.com/images/logo.png","image":"https://ca-1cleaningservices.com/images/og-image.jpg","address":{"@type":"PostalAddress","addressLocality":"San Jose","addressRegion":"CA","addressCountry":"US"},"telephone":"+1-408-646-4131","email":"Ca1cleaning@yahoo.com","openingHours":"08:00-18:00","areaServed":["San Jose","Los Gatos","Los Altos","Campbell","Saratoga","Palo Alto","Morgan Hill"],"makesOffer":["Residential window cleaning","Commercial window cleaning","Pressure washing","Driveway and patio cleaning","Solar panel cleaning","Post-construction cleaning","Specialty floor cleaning","Gutter cleaning"],"sameAs":["https://www.facebook.com/profile.php?id=61560507020372"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -433,6 +433,7 @@ button[disabled]{cursor:progress;opacity:.75}
 .pm::before,.pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .45s var(--ease)}
 .pm::after{transform:rotate(90deg)}
 details[open] .pm::after{transform:rotate(0)}
+details.closing .pm::after{transform:rotate(90deg)}
 .faq .ans{padding:0 48px 28px 0;font-size:1.02rem;animation:fd .5s ease}
 @keyframes fd{from{opacity:0;transform:translateY(-6px)}}
 
@@ -476,6 +477,37 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
 .sent{display:none}.sent.show{display:block;animation:fd .6s ease}
 .sent h3{font-size:2rem;margin-bottom:14px}
 .sent p{margin-bottom:28px;color:#C9CFDA}
+
+/* Dropdowns: an animated menu over the native select (mouse and trackpad devices) */
+.cs{position:relative}
+.cs-native{position:absolute!important;left:0;bottom:0;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;opacity:0;pointer-events:none}
+.cs-btn{position:relative;display:flex;align-items:center;width:100%;min-height:40px;padding:8px 26px 8px 0;border:0;border-bottom:1px solid #D9DEE6;background:transparent;font:inherit;font-size:1rem;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .3s ease,color .3s ease}
+.cs-btn .cs-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-btn.is-ph{color:#6B7382}
+.cs-btn::after{content:"";position:absolute;right:2px;top:50%;width:14px;height:14px;margin-top:-7px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;color:var(--ink);transition:transform .35s var(--out)}
+.cs-btn[aria-expanded="true"]::after{transform:rotate(180deg)}
+.cs-btn:focus{outline:none}
+.cs-btn:focus-visible,.cs-btn[aria-expanded="true"]{border-color:var(--blue)}
+.cs-btn.bad{border-color:var(--red)}
+.fld .cs-btn{min-height:52px;padding:12px 26px 12px 0;font-size:1.05rem;color:#fff;border-bottom-color:rgba(255,255,255,.3)}
+.fld .cs-btn.is-ph{color:#8D96A8}
+.fld .cs-btn::after{color:#fff}
+.fld .cs-btn:focus-visible,.fld .cs-btn[aria-expanded="true"]{border-color:#fff}
+.cs-list{position:fixed;top:0;left:0;z-index:300;margin:0;padding:6px;list-style:none;max-height:min(330px,60vh);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:14px;box-shadow:0 26px 60px -22px rgba(11,18,32,.5),0 0 0 1px rgba(11,18,32,.07);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:50% 0;transition:opacity .16s ease,transform .26s var(--out),visibility 0s linear .26s}
+.cs-list.up{transform:translateY(8px) scale(.97);transform-origin:50% 100%}
+.cs-list.show{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .38s var(--out),visibility 0s}
+.cs-list li{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 12px;border-radius:9px;font-size:.95rem;color:var(--ink);cursor:pointer;white-space:nowrap;opacity:0;transform:translateY(5px);transition:background-color .15s ease,opacity .2s ease,transform .3s var(--out)}
+.cs-list.show li{opacity:1;transform:none;transition-delay:0s,var(--d),var(--d)}
+.cs-list li.act{background:#EEF3FB}
+.cs-list li[aria-selected="true"]{color:var(--blue);font-weight:600}
+.cs-list li[aria-selected="true"]::after{content:"";flex:none;width:15px;height:15px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Phone menu: links rise in one after another */
+.drawer a{opacity:0;transform:translateY(26px);transition:opacity .45s ease,transform .7s var(--out),color .3s ease}
+.drawer.open a{opacity:1;transform:none}
+.drawer.open>a:nth-child(1){transition-delay:.16s}.drawer.open>a:nth-child(2){transition-delay:.21s}.drawer.open>a:nth-child(3){transition-delay:.26s}
+.drawer.open>a:nth-child(4){transition-delay:.31s}.drawer.open>a:nth-child(5){transition-delay:.36s}.drawer.open>a:nth-child(6){transition-delay:.41s}
+.drawer.open .dfoot a{transition-delay:.48s}
+.drawer>a:hover{color:#BFD6FF}
 
 /* Footer */
 .site-footer{background:#070B14;color:#8D96A8;overflow:hidden;border-top:1px solid rgba(255,255,255,.08)}
@@ -549,6 +581,7 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
   .slide .fr{height:360px}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
   .mbar .btn{min-height:50px;padding:0 12px}
+  .drawer{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -611,7 +644,7 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-img" id="heroImg"><img src="images/hero-video-poster.webp" srcset="images/hero-video-poster-800.webp 800w, images/hero-video-poster.webp 1344w" sizes="100vw" width="1344" height="768" fetchpriority="high" decoding="async" alt="Cleaner wiping down a dining table in a bright home"><video class="hero-vid" id="heroVid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="hero-img" id="heroImg"><img src="images/hero-video-poster.webp" srcset="images/hero-video-poster-800.webp 800w, images/hero-video-poster.webp 1344w" sizes="100vw" width="1344" height="768" fetchpriority="high" decoding="async" alt="CA-1 Cleaning technician squeegeeing a home window"><video class="hero-vid" id="heroVid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
     <div class="hero-in"><div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="pill"><i></i>Family-owned &middot; San Jose, California</span>
@@ -627,8 +660,8 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
     <form class="qbar" id="hform" action="https://formsubmit.co/Ca1cleaning@yahoo.com" method="POST" novalidate aria-label="Request a free quote">
       <div class="qf"><label for="q-name">Name</label><input id="q-name" name="name" placeholder="Your name" autocomplete="name"></div>
       <div class="qf"><label for="q-phone">Phone number</label><input id="q-phone" name="phone" type="tel" inputmode="tel" placeholder="(408) 000-0000" autocomplete="tel"></div>
-      <div class="qf"><label for="q-svc">Service</label><select id="q-svc" name="svc"><option value="">Select a service</option><option>Window cleaning</option><option>Pressure washing</option><option>Solar panel cleaning</option><option>Floor cleaning</option><option>Post-construction cleaning</option><option>House cleaning</option><option>Gutter cleaning</option><option>Something else</option></select></div>
-      <div class="qf"><label for="q-city">City</label><select id="q-city" name="city"><option value="">Select your city</option><option>San Jose</option><option>Los Gatos</option><option>Los Altos</option><option>Campbell</option><option>Saratoga</option><option>Palo Alto</option><option>Morgan Hill</option><option>Other</option></select></div>
+      <div class="qf"><label for="q-svc">Service</label><select id="q-svc" name="svc" data-cs><option value="">Select a service</option><option>Window cleaning</option><option>Commercial window cleaning</option><option>Pressure washing</option><option>Solar panel cleaning</option><option>Post-construction cleaning</option><option>Specialty floor cleaning</option><option>Gutter cleaning</option><option>Something else</option></select></div>
+      <div class="qf"><label for="q-city">City</label><select id="q-city" name="city" data-cs><option value="">Select your city</option><option>San Jose</option><option>Los Gatos</option><option>Los Altos</option><option>Campbell</option><option>Saratoga</option><option>Palo Alto</option><option>Morgan Hill</option><option>Other</option></select></div>
       <button class="qgo" type="submit">Get my free quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></button><input type="hidden" name="_subject" value="New quote request from the website"><input type="hidden" name="_template" value="table"><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     </form>
     <div class="qbar qok" id="hok" tabindex="-1"><span class="qtick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b id="hokT">Thank you. Your request was sent.</b><span>We'll call you shortly to confirm a price and a time that works for you. Prefer to talk? Call <a href="tel:+14086464131">(408) 646-4131</a>.</span></div></div>
@@ -640,7 +673,7 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
   <section class="pad" id="about" aria-labelledby="about-title">
     <div class="wrap about-grid">
       <div class="ab-pic rise">
-        <div class="ph"><img src="images/storefront-window-cleaning.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Storefront window cleaning on a downtown street" data-speed=".05" style="object-position:60% center"></div>
+        <div class="ph"><img src="images/crew-window-cleaning-san-jose-home.webp" srcset="images/crew-window-cleaning-san-jose-home-800.webp 800w, images/crew-window-cleaning-san-jose-home.webp 1672w" sizes="(max-width:1080px) 620px, 45vw" width="1672" height="941" loading="lazy" decoding="async" alt="CA-1 Cleaning crew washing the windows of a San Jose home, one technician on a ladder" data-speed=".05" style="object-position:60% 40%"></div>
         <div class="hours"><h3>Business hours</h3><div><span>Hours</span><b>8:00 AM to 6:00 PM</b></div><div><span>Quotes</span><b>Free</b></div><div><span>Call or text</span><b>(408) 646-4131</b></div></div>
       </div>
       <div>
@@ -665,66 +698,56 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
 
   <section id="services" aria-labelledby="svc-title" style="padding-bottom:clamp(64px,7vw,100px)">
     <div class="wrap">
-      <div class="svc-head"><div><span class="eyebrow">Services</span><h2 id="svc-title" class="rise">What we do best</h2></div><p class="rise">Window cleaning and pressure washing are what we're known for. The same crew can take care of the rest of the property, inside and out.</p></div>
+      <div class="svc-head"><div><span class="eyebrow">Services</span><h2 id="svc-title" class="rise">What we do best</h2></div><p class="rise">Window cleaning and pressure washing are what we're known for. The same crew takes care of the rest of the outside of your property, from solar panels to new builds.</p></div>
       <article class="feature">
-        <div class="f-wrap"><div class="f-img wipe"><span class="f-tag">Most requested</span><img src="images/window-cleaning-modern-home.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Two window cleaners working on the tall glass of a modern home" data-speed=".06"></div><div class="f-inset rise"><img src="images/squeegee-on-glass.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Squeegee pulling a clean path across soapy glass"></div></div>
+        <div class="f-wrap"><div class="f-img wipe"><span class="f-tag">Most requested</span><img src="images/modern-home-window-cleaning.webp" srcset="images/modern-home-window-cleaning-800.webp 800w, images/modern-home-window-cleaning.webp 1672w" sizes="(max-width:1080px) 100vw, 60vw" width="1672" height="941" loading="lazy" decoding="async" alt="Window cleaner squeegeeing the large windows of a modern stone home" data-speed=".06" style="object-position:55% 45%"></div><div class="f-inset rise"><img src="images/squeegee-on-glass.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Squeegee pulling a clean path across soapy window glass"></div></div>
         <div class="f-txt rise"><div><span class="num">01</span><h3>Window cleaning</h3><p>Interior and exterior windows for homes, storefronts and offices, including second-story and hard-to-reach glass.</p><ul><li>Interior and exterior</li><li>High and second-story glass</li><li>Skylights</li><li>Homes, storefronts and offices</li></ul></div><a class="ul" href="#quote" data-svc="Window cleaning">Get a window cleaning quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </article>
       <article class="feature flip">
-        <div class="f-wrap"><div class="f-img wipe"><span class="f-tag">Top service</span><img src="images/driveway-pressure-washing.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Surface cleaner pressure washing a concrete driveway" data-speed=".06"></div><div class="f-inset rise"><img src="images/paver-pressure-washing.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Pressure washer revealing clean pavers"></div></div>
+        <div class="f-wrap"><div class="f-img wipe"><span class="f-tag">Top service</span><img src="images/driveway-pressure-washing-garage.webp" srcset="images/driveway-pressure-washing-garage-800.webp 800w, images/driveway-pressure-washing-garage.webp 1672w" sizes="(max-width:1080px) 100vw, 60vw" width="1672" height="941" loading="lazy" decoding="async" alt="Technician pressure washing a concrete driveway in front of a two-car garage" data-speed=".06" style="object-position:42% 50%"></div><div class="f-inset rise"><img src="images/paver-pressure-washing.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Pressure washer revealing clean pavers on a walkway"></div></div>
         <div class="f-txt rise"><div><span class="num">02</span><h3>Pressure washing</h3><p>Driveways, walkways, pavers, patios and house walls brought back to their original color, for homes and businesses.</p><ul><li>Driveways and pavers</li><li>Patios and walkways</li><li>House walls</li><li>Homes and businesses</li></ul></div><a class="ul" href="#quote" data-svc="Pressure washing">Get a pressure washing quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </article>
       <div class="more">
-        <a class="m-item rise" href="#quote" data-svc="Solar panel cleaning"><img src="images/solar-panels.webp" width="1200" height="557" loading="lazy" decoding="async" alt="Clean rooftop solar panels"><div class="m-body"><h3>Solar panel cleaning</h3><p>Dust and dirt removed so your panels can work at their best.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
-        <a class="m-item rise" href="#quote" data-svc="Floor cleaning"><img src="images/stone-tile-floor.webp" width="1200" height="556" loading="lazy" decoding="async" alt="Clean stone tile floor"><div class="m-body"><h3>Floor cleaning</h3><p>Deep cleaning for tile, grout and stone floors in homes and businesses.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
-        <a class="m-item rise" href="#quote" data-svc="Post-construction cleaning"><img src="images/post-construction-kitchen.webp" width="900" height="1202" loading="lazy" decoding="async" alt="Kitchen after a post-construction clean" style="object-position:center 60%"><div class="m-body"><h3>Post-construction cleaning</h3><p>Dust and debris cleared after a remodel or new build.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
-        <a class="m-item rise" href="#quote" data-svc="House cleaning"><img src="images/bedroom-cleaning.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Cleaner dusting a nightstand in a bright bedroom" style="object-position:80% center"><div class="m-body"><h3>House cleaning</h3><p>Detailed cleaning for every room, including move-in and move-out cleans.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="m-item rise" href="#quote" data-svc="Commercial window cleaning"><img src="images/commercial-window-cleaning-boom-lift.webp" srcset="images/commercial-window-cleaning-boom-lift-800.webp 800w, images/commercial-window-cleaning-boom-lift.webp 1672w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1672" height="941" loading="lazy" decoding="async" alt="Two technicians on a boom lift washing the glass of a commercial building" style="object-position:46% 50%"><div class="m-body"><h3>Commercial window cleaning</h3><p>Storefronts, offices and multi-story glass for businesses across the South Bay.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="m-item rise" href="#quote" data-svc="Solar panel cleaning"><img src="images/rooftop-solar-panel-cleaning.webp" srcset="images/rooftop-solar-panel-cleaning-800.webp 800w, images/rooftop-solar-panel-cleaning.webp 1672w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1672" height="941" loading="lazy" decoding="async" alt="Technician in a safety harness brushing rooftop solar panels, with the hills behind" style="object-position:22% 50%"><div class="m-body"><h3>Solar panel cleaning</h3><p>Dust and dirt removed so your panels can work at their best.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="m-item rise" href="#quote" data-svc="Post-construction cleaning"><img src="images/post-construction-window-cleaning.webp" srcset="images/post-construction-window-cleaning-800.webp 800w, images/post-construction-window-cleaning.webp 1536w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Window cleaner squeegeeing new black-framed windows on a modern home after construction" style="object-position:44% 50%"><div class="m-body"><h3>Post-construction cleaning</h3><p>Dust and debris cleared from new windows and surfaces after a remodel or new build.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="m-item rise" href="#quote" data-svc="Specialty floor cleaning"><img src="images/stone-tile-floor.webp" srcset="images/stone-tile-floor-800.webp 800w, images/stone-tile-floor.webp 1200w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1200" height="556" loading="lazy" decoding="async" alt="Clean travertine stone tile floor after a specialty floor cleaning" style="object-position:50% 50%"><div class="m-body"><h3>Specialty floor cleaning</h3><p>Deep cleaning for tile, grout and stone floors in homes and businesses.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
       </div>
-      <p class="also rise"><b>Also available:</b> gutter cleaning, steam carpet cleaning, move-in and move-out cleaning, cleaning for realtors and property managers, and hauling.</p>
+      <p class="also rise"><b>Also available:</b> gutter cleaning, shutter and blind cleaning, steam carpet cleaning, cleaning for realtors and property managers, and hauling.</p>
     </div>
   </section>
 
 
   <section class="home" aria-labelledby="home-title">
     <div class="wrap">
-      <div class="h-head"><div><span class="eyebrow">House cleaning</span><h2 id="home-title" class="rise">Inside your home, room by room</h2></div><div class="rise"><p>Detailed cleaning for every room, including move-in and move-out cleans, for homes and rentals across San Jose and the South Bay. Hover or tap a room to open it.</p><a class="ul" href="#quote" data-svc="House cleaning">Get a house cleaning quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+      <div class="h-head"><div><span class="eyebrow">Exterior cleaning</span><h2 id="home-title" class="rise">Around your property, surface by surface</h2></div><div class="rise"><p>Glass, concrete and stone each need the right tools and technique. Our crew handles all of them for homes and businesses across San Jose, Los Gatos and Los Altos. Hover or tap a panel to open it.</p><a class="ul" href="#quote">Get an exterior cleaning quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
       <div class="acc" id="acc">
-        <article class="panel open"><img src="images/living-room-cleaning.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Two cleaners dusting and vacuuming a bright living room" style="object-position:45% center">
-          <button class="p-hit" type="button" aria-expanded="true" aria-label="Show living areas"></button>
-          <span class="p-label" aria-hidden="true">Living areas<i>01</i></span>
-          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Dusting, vacuuming and wiping down</span><h3>Living areas</h3><div class="chips"><span>Dusting</span><span>Vacuuming</span><span>Surfaces wiped</span><span>Glass tables</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="House cleaning">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+        <article class="panel open"><img src="images/squeegee-home-window-closeup.webp" srcset="images/squeegee-home-window-closeup-800.webp 800w, images/squeegee-home-window-closeup.webp 1672w" sizes="(max-width:760px) 100vw, 65vw" width="1672" height="941" loading="lazy" decoding="async" alt="Window cleaner pulling a squeegee across a soapy home window in San Jose" style="object-position:38% 40%">
+          <button class="p-hit" type="button" aria-expanded="true" aria-label="Show home windows"></button>
+          <span class="p-label" aria-hidden="true">Home windows<i>01</i></span>
+          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Streak-free glass, inside and out</span><h3>Home windows</h3><div class="chips"><span>Inside and out</span><span>Second-story glass</span><span>Skylights</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Window cleaning">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
         </article>
-        <article class="panel"><img src="images/bathroom-cleaning.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Cleaner wiping a bathroom mirror" style="object-position:62% center">
-          <button class="p-hit" type="button" aria-expanded="false" aria-label="Show bathrooms"></button>
-          <span class="p-label" aria-hidden="true">Bathrooms<i>02</i></span>
-          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Mirrors, sinks and showers</span><h3>Bathrooms</h3><div class="chips"><span>Mirrors and glass</span><span>Sinks and counters</span><span>Showers</span><span>Fixtures polished</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="House cleaning">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+        <article class="panel"><img src="images/downtown-storefront-glass-cleaning.webp" srcset="images/downtown-storefront-glass-cleaning-800.webp 800w, images/downtown-storefront-glass-cleaning.webp 1536w" sizes="(max-width:760px) 100vw, 65vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Technician cleaning a downtown storefront window with an extension pole" style="object-position:52% 45%">
+          <button class="p-hit" type="button" aria-expanded="false" aria-label="Show storefronts and offices"></button>
+          <span class="p-label" aria-hidden="true">Storefronts and offices<i>02</i></span>
+          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Clear glass your customers notice</span><h3>Storefronts and offices</h3><div class="chips"><span>Storefronts</span><span>Offices</span><span>Rental properties</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Commercial window cleaning">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
         </article>
-        <article class="panel"><img src="images/kitchen-cleaning.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Cleaner wiping a quartz kitchen island" style="object-position:30% center">
-          <button class="p-hit" type="button" aria-expanded="false" aria-label="Show kitchens"></button>
-          <span class="p-label" aria-hidden="true">Kitchens<i>03</i></span>
-          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Counters, sinks and appliance fronts</span><h3>Kitchens</h3><div class="chips"><span>Countertops</span><span>Appliance fronts</span><span>Sinks</span><span>Cabinet fronts</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="House cleaning">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+        <article class="panel"><img src="images/driveway-pressure-washing-van.webp" srcset="images/driveway-pressure-washing-van-800.webp 800w, images/driveway-pressure-washing-van.webp 1672w" sizes="(max-width:760px) 100vw, 65vw" width="1672" height="941" loading="lazy" decoding="async" alt="Pressure washing a concrete driveway in Los Gatos with the work van parked behind" style="object-position:34% 50%">
+          <button class="p-hit" type="button" aria-expanded="false" aria-label="Show driveways and walkways"></button>
+          <span class="p-label" aria-hidden="true">Driveways and walkways<i>03</i></span>
+          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Concrete brought back to its original color</span><h3>Driveways and walkways</h3><div class="chips"><span>Driveways</span><span>Walkways</span><span>Garage fronts</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Pressure washing">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
         </article>
-        <article class="panel"><img src="images/bedroom-cleaning.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Cleaner dusting a nightstand in a bright bedroom" style="object-position:75% center">
-          <button class="p-hit" type="button" aria-expanded="false" aria-label="Show bedrooms"></button>
-          <span class="p-label" aria-hidden="true">Bedrooms<i>04</i></span>
-          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Dusted, wiped and fresh</span><h3>Bedrooms</h3><div class="chips"><span>Dusting</span><span>Nightstands</span><span>Floors</span><span>Mirrors</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="House cleaning">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
-        </article>
-        <article class="panel"><img src="images/dining-room-cleaning.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Cleaner wiping a wooden dining table" style="object-position:70% center">
-          <button class="p-hit" type="button" aria-expanded="false" aria-label="Show dining rooms"></button>
-          <span class="p-label" aria-hidden="true">Dining rooms<i>05</i></span>
-          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Tables, chairs and floors</span><h3>Dining rooms</h3><div class="chips"><span>Tables</span><span>Chairs</span><span>Floors</span><span>Window glass</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="House cleaning">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
-        </article>
-        <article class="panel"><img src="images/sofa-steam-cleaning.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Steam cleaning a fabric sofa" style="object-position:55% center">
-          <button class="p-hit" type="button" aria-expanded="false" aria-label="Show steam cleaning"></button>
-          <span class="p-label" aria-hidden="true">Steam cleaning<i>06</i></span>
-          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Deep cleaning for carpets</span><h3>Steam cleaning</h3><div class="chips"><span>Carpets</span><span>Area rugs</span><span>Spot treatment</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="House cleaning">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+        <article class="panel"><img src="images/cta-background.webp" srcset="images/cta-background-800.webp 800w, images/cta-background.webp 1536w" sizes="(max-width:760px) 100vw, 65vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Surface cleaner pressure washing a stone courtyard in front of a Spanish-style home" style="object-position:30% 50%">
+          <button class="p-hit" type="button" aria-expanded="false" aria-label="Show patios and courtyards"></button>
+          <span class="p-label" aria-hidden="true">Patios and courtyards<i>04</i></span>
+          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Stone, pavers and house walls</span><h3>Patios and courtyards</h3><div class="chips"><span>Patios</span><span>Pavers</span><span>House walls</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Pressure washing">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
         </article>
       </div>
     </div>
   </section>
 
   <div class="wrap" style="padding-top:clamp(64px,7vw,100px);padding-bottom:clamp(80px,9vw,130px)">
-    <div class="cta-band rise"><img class="cta-bg" src="images/cta-background.webp" width="1536" height="1024" loading="lazy" decoding="async" alt=""><div><h2>Ready for spotless windows and a clean driveway?</h2><p>Get a free, no-obligation quote for your home or business in San Jose, Los Gatos or Los Altos.</p></div><div class="bb"><a class="btn btn-white" href="#quote">Get a free quote</a><a class="btn btn-ghost" href="tel:+14086464131"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now</a></div></div>
+    <div class="cta-band rise"><img class="cta-bg" src="images/paver-walkway.webp" width="1200" height="558" loading="lazy" decoding="async" alt=""><div><h2>Ready for spotless windows and a clean driveway?</h2><p>Get a free, no-obligation quote for your home or business in San Jose, Los Gatos or Los Altos.</p></div><div class="bb"><a class="btn btn-white" href="#quote">Get a free quote</a><a class="btn btn-ghost" href="tel:+14086464131"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call now</a></div></div>
   </div>
 
   <section class="pad dark" aria-labelledby="why-title">
@@ -737,7 +760,7 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
         <div class="fact"><b>Free</b><span>Clear quotes before any work starts</span></div>
       </div>
       <div class="process">
-        <div><h2 id="why-title" class="rise">A local team that treats your property like its own</h2><div class="p-img rise"><img src="images/interior-windows-mountain-view.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Cleaning tall living room windows with a mountain view"></div></div>
+        <div><h2 id="why-title" class="rise">A local team that treats your property like its own</h2><div class="p-img rise"><img src="images/ca1-crew-van-arrival.webp" srcset="images/ca1-crew-van-arrival-800.webp 800w, images/ca1-crew-van-arrival.webp 1672w" sizes="(max-width:1080px) 100vw, 40vw" width="1672" height="941" loading="lazy" decoding="async" alt="CA-1 Cleaning crew unloading a pressure washer and ladder from the company van at a client's home" style="object-position:26% 50%"></div></div>
         <ol class="steps rise">
           <li><span class="n">01</span><div><h3>Tell us about the job</h3><p>Choose a service and share a few details online or by phone.</p></div></li>
           <li><span class="n">02</span><div><h3>Get your free quote</h3><p>We reply with a clear price and the times we can come.</p></div></li>
@@ -749,22 +772,19 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
 
   <section class="pad" aria-labelledby="diff-title" style="padding-bottom:0">
     <div class="wrap diff-grid">
-      <div><span class="eyebrow">See the difference</span><h2 id="diff-title" class="rise">Wipe it clean yourself</h2><p class="lead rise">This is how a dusty, streaky space looks before our crew arrives. Drag across the photo to see it after a CA-1 clean.</p><a class="btn btn-blue rise" href="#quote">Book a clean</a></div>
-      <div class="glass rise" id="glass"><img id="gImg" src="images/post-construction-kitchen.webp" width="900" height="1202" loading="lazy" decoding="async" alt="Kitchen after a CA-1 post-construction clean"><canvas id="gCv" aria-hidden="true"></canvas><div class="g-meter"><span id="gLbl">Drag to clean</span><span class="trk"><i id="gFill"></i></span><button type="button" id="gBtn">Clean it for me</button></div></div>
+      <div><span class="eyebrow">See the difference</span><h2 id="diff-title" class="rise">Wipe it clean yourself</h2><p class="lead rise">This is how dusty, streaky glass looks before our crew arrives. Drag across the photo to see it after a CA-1 clean.</p><a class="btn btn-blue rise" href="#quote">Book a clean</a></div>
+      <div class="glass rise" id="glass"><img id="gImg" src="images/window-cleaning-hillside-home.webp" srcset="images/window-cleaning-hillside-home-800.webp 800w, images/window-cleaning-hillside-home.webp 1536w" sizes="(max-width:1080px) 100vw, 55vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Sparkling glass on a hillside home after a CA-1 window cleaning"><canvas id="gCv" aria-hidden="true"></canvas><div class="g-meter"><span id="gLbl">Drag to clean</span><span class="trk"><i id="gFill"></i></span><button type="button" id="gBtn">Clean it for me</button></div></div>
     </div>
   </section>
 
   <section class="pad" id="work" aria-labelledby="work-title">
     <div class="wrap g-head"><div><span class="eyebrow">Our work</span><h2 id="work-title" class="rise">Recent jobs</h2></div><div class="g-nav"><button type="button" id="gp" aria-label="Previous photos"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" id="gn" aria-label="Next photos"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
     <div class="track" id="track">
-      <figure class="slide"><div class="fr"><img src="images/exterior-window-team.webp" width="1100" height="828" loading="lazy" decoding="async" alt="Team washing large exterior windows" draggable="false"></div><figcaption><b>Exterior windows</b><span>Window cleaning</span></figcaption></figure>
-      <figure class="slide"><div class="fr"><img src="images/high-window-cleaning.webp" width="756" height="1006" loading="lazy" decoding="async" alt="Technician cleaning high windows" draggable="false"></div><figcaption><b>High windows</b><span>Window cleaning</span></figcaption></figure>
-      <figure class="slide"><div class="fr"><img src="images/paver-walkway.webp" width="1200" height="558" loading="lazy" decoding="async" alt="Paver walkway" draggable="false"></div><figcaption><b>Paver walkway</b><span>Pressure washing</span></figcaption></figure>
-      <figure class="slide"><div class="fr"><img src="images/solar-panels.webp" width="1200" height="557" loading="lazy" decoding="async" alt="Rooftop solar panels" draggable="false"></div><figcaption><b>Rooftop array</b><span>Solar panel cleaning</span></figcaption></figure>
-      <figure class="slide"><div class="fr"><img src="images/post-construction-kitchen.webp" width="900" height="1202" loading="lazy" decoding="async" alt="Kitchen after a post-construction clean" draggable="false"></div><figcaption><b>New kitchen</b><span>Post-construction</span></figcaption></figure>
-      <figure class="slide"><div class="fr"><img src="images/stone-tile-floor.webp" width="1200" height="556" loading="lazy" decoding="async" alt="Stone tile floor" draggable="false"></div><figcaption><b>Stone tile</b><span>Floor cleaning</span></figcaption></figure>
-      <figure class="slide"><div class="fr"><img src="images/cooktop-cleaning.webp" width="1100" height="693" loading="lazy" decoding="async" alt="Spotless gas cooktop" draggable="false"></div><figcaption><b>Cooktop detail</b><span>House cleaning</span></figcaption></figure>
-      <figure class="slide"><div class="fr"><img src="images/valley-view-windows.webp" width="452" height="634" loading="lazy" decoding="async" alt="Clean windows with a valley view" draggable="false"></div><figcaption><b>Valley view</b><span>Interior windows</span></figcaption></figure>
+      <figure class="slide"><div class="fr"><img src="images/front-window-cleaning-white-home.webp" srcset="images/front-window-cleaning-white-home-800.webp 800w, images/front-window-cleaning-white-home.webp 1672w" sizes="(max-width:700px) 640px, 1068px" width="1672" height="941" loading="lazy" decoding="async" alt="Window cleaner in safety glasses squeegeeing the front windows of a white home" draggable="false"></div><figcaption><b>Front windows</b><span>Window cleaning</span></figcaption></figure>
+      <figure class="slide"><div class="fr"><img src="images/storefront-window-cleaning.webp" srcset="images/storefront-window-cleaning-800.webp 800w, images/storefront-window-cleaning.webp 1400w" sizes="(max-width:700px) 640px, 1068px" width="1400" height="933" loading="lazy" decoding="async" alt="Technician cleaning storefront windows on a downtown street at sunrise" draggable="false"></div><figcaption><b>Downtown storefront</b><span>Commercial windows</span></figcaption></figure>
+      <figure class="slide"><div class="fr"><img src="images/solar-panel-cleaning-water-fed-pole.webp" srcset="images/solar-panel-cleaning-water-fed-pole-800.webp 800w, images/solar-panel-cleaning-water-fed-pole.webp 1672w" sizes="(max-width:700px) 640px, 1068px" width="1672" height="941" loading="lazy" decoding="async" alt="Technician cleaning rooftop solar panels from the ground with a water-fed pole" draggable="false"></div><figcaption><b>Rooftop solar</b><span>Solar panel cleaning</span></figcaption></figure>
+      <figure class="slide"><div class="fr"><img src="images/high-window-cleaning.webp" width="756" height="1006" loading="lazy" decoding="async" alt="Technician on a tall ladder cleaning high windows on a historic building" draggable="false"></div><figcaption><b>High windows</b><span>Window cleaning</span></figcaption></figure>
+      <figure class="slide"><div class="fr"><img src="images/solar-panel-cleaning-single-story-home.webp" srcset="images/solar-panel-cleaning-single-story-home-800.webp 800w, images/solar-panel-cleaning-single-story-home.webp 1536w" sizes="(max-width:700px) 640px, 1068px" width="1536" height="1024" loading="lazy" decoding="async" alt="Cleaning the solar panels on a single-story home with a water-fed brush" draggable="false"></div><figcaption><b>Single-story home</b><span>Solar panel cleaning</span></figcaption></figure>
     </div>
     <div class="wrap"><div class="progress"><i id="gbar"></i></div></div>
   </section>
@@ -814,11 +834,11 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
           <fieldset><legend>What do you need? *</legend>
             <div class="picks" id="picks">
               <label class="pick"><input type="checkbox" name="svc" value="Window cleaning"><i></i>Window cleaning</label>
+              <label class="pick"><input type="checkbox" name="svc" value="Commercial window cleaning"><i></i>Commercial windows</label>
               <label class="pick"><input type="checkbox" name="svc" value="Pressure washing"><i></i>Pressure washing</label>
               <label class="pick"><input type="checkbox" name="svc" value="Solar panel cleaning"><i></i>Solar panels</label>
-              <label class="pick"><input type="checkbox" name="svc" value="Floor cleaning"><i></i>Floor cleaning</label>
               <label class="pick"><input type="checkbox" name="svc" value="Post-construction cleaning"><i></i>Post-construction</label>
-              <label class="pick"><input type="checkbox" name="svc" value="House cleaning"><i></i>House cleaning</label>
+              <label class="pick"><input type="checkbox" name="svc" value="Specialty floor cleaning"><i></i>Floor cleaning</label>
               <label class="pick"><input type="checkbox" name="svc" value="Gutter cleaning"><i></i>Gutter cleaning</label>
               <label class="pick"><input type="checkbox" name="svc" value="Something else"><i></i>Something else</label>
             </div><span class="err" id="e-svc"></span>
@@ -827,7 +847,7 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
             <div class="fld"><input id="f-name" name="name" placeholder=" " autocomplete="name"><label for="f-name">Name *</label><span class="err" id="e-name"></span></div>
             <div class="fld"><input id="f-phone" name="phone" type="tel" placeholder=" " inputmode="tel" autocomplete="tel"><label for="f-phone">Phone *</label><span class="err" id="e-phone"></span></div>
             <div class="fld"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email"><label for="f-email">Email (optional)</label><span class="err" id="e-email"></span></div>
-            <div class="fld sel"><select id="f-city" name="city"><option value="">Choose a city</option><option>San Jose</option><option>Los Gatos</option><option>Los Altos</option><option>Campbell</option><option>Saratoga</option><option>Palo Alto</option><option>Morgan Hill</option><option>Other</option></select><label for="f-city">City (optional)</label></div>
+            <div class="fld sel"><select id="f-city" name="city" data-cs><option value="">Choose a city</option><option>San Jose</option><option>Los Gatos</option><option>Los Altos</option><option>Campbell</option><option>Saratoga</option><option>Palo Alto</option><option>Morgan Hill</option><option>Other</option></select><label for="f-city">City (optional)</label></div>
             <div class="fld full"><textarea id="f-msg" name="msg" placeholder=" "></textarea><label for="f-msg">Number of windows, size of the driveway, preferred dates</label></div>
           </div>
           <div class="f-foot"><small>We only use your details to reply to your request.</small><button class="btn btn-white" type="submit">Send quote request</button></div>
@@ -847,7 +867,7 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
         <p>Family-owned window cleaning, pressure washing and cleaning services for homes and businesses in San Jose and nearby cities.</p>
         <a class="ft-rev" href="https://g.page/r/Cbzxa5y4WqfdEBM/review" target="_blank" rel="noopener"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span><b>5.0 on Google</b>Leave us a review</span></a>
       </div>
-      <div><h4>Services</h4><ul><li><a href="#services">Window cleaning</a></li><li><a href="#services">Pressure washing</a></li><li><a href="#services">Solar panel cleaning</a></li><li><a href="#services">Floor cleaning</a></li><li><a href="#services">Post-construction cleaning</a></li><li><a href="#services">House cleaning</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Window cleaning</a></li><li><a href="#services">Commercial window cleaning</a></li><li><a href="#services">Pressure washing</a></li><li><a href="#services">Solar panel cleaning</a></li><li><a href="#services">Post-construction cleaning</a></li><li><a href="#services">Specialty floor cleaning</a></li></ul></div>
       <div><h4>Service areas</h4><ul><li><a href="#areas">San Jose</a></li><li><a href="#areas">Los Gatos</a></li><li><a href="#areas">Los Altos</a></li><li><a href="#areas">Campbell</a></li><li><a href="#areas">Saratoga</a></li><li><a href="#areas">Palo Alto</a></li><li><a href="#areas">Morgan Hill</a></li></ul></div>
       <div><h4>Contact</h4>
         <ul class="ft-contact">
@@ -1021,6 +1041,70 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
     var pill=document.getElementById('fpill'), q=document.getElementById('quote'), ft=document.querySelector('.site-footer'), hero=document.querySelector('.hero');
     function upd(){ var y=scrollY, vh=innerHeight, past=y>hero.offsetHeight*.8, qr=q.getBoundingClientRect(), fr=ft.getBoundingClientRect(); var near=(qr.top<vh&&qr.bottom>0)||fr.top<vh; pill.classList.toggle('show',past&&!near); }
     addEventListener('scroll',upd,{passive:true}); upd();
+  })();
+
+  /* Dropdowns: on mouse and trackpad devices each select gets an animated menu. Touch devices keep the
+     native picker. The real <select> stays in the form, so sending, validation and reset work as before. */
+  (function(){
+    if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    var closeOpen=null;
+    document.querySelectorAll('select[data-cs]').forEach(function(sel){
+      var wrap=document.createElement('div'), btn=document.createElement('button'), val=document.createElement('span'), list=document.createElement('ul');
+      var lab=document.querySelector('label[for="'+sel.id+'"]'), items=[], active=-1;
+      wrap.className='cs'; btn.type='button'; btn.className='cs-btn'; btn.id=sel.id+'-btn'; val.className='cs-val'; btn.appendChild(val);
+      list.className='cs-list'; list.id=sel.id+'-list'; list.setAttribute('role','listbox');
+      btn.setAttribute('aria-haspopup','listbox'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls',list.id);
+      if(lab){ lab.id=lab.id||sel.id+'-lbl'; lab.setAttribute('for',btn.id); btn.setAttribute('aria-labelledby',lab.id+' '+btn.id); list.setAttribute('aria-labelledby',lab.id); }
+      [].forEach.call(sel.options,function(o,i){ if(o.value===''&&i===0) return; var li=document.createElement('li'); li.id=sel.id+'-o'+i; li.setAttribute('role','option'); li.textContent=o.text; li.style.setProperty('--d',(items.length*22)+'ms'); items.push({li:li,i:i}); list.appendChild(li); });
+      sel.parentNode.insertBefore(wrap,sel); wrap.appendChild(sel); wrap.appendChild(btn); document.body.appendChild(list);
+      sel.classList.add('cs-native'); sel.tabIndex=-1; sel.setAttribute('aria-hidden','true');
+      function sync(){ var o=sel.options[sel.selectedIndex]; val.textContent=o?o.text:''; btn.classList.toggle('is-ph',!sel.value); items.forEach(function(it){ it.li.setAttribute('aria-selected',String(it.i===sel.selectedIndex)); }); }
+      function mark(k){ active=k; items.forEach(function(it,n){ it.li.classList.toggle('act',n===k); }); if(k>=0){ btn.setAttribute('aria-activedescendant',items[k].li.id); items[k].li.scrollIntoView({block:'nearest'}); } }
+      function place(){ var r=btn.getBoundingClientRect(); list.style.minWidth=Math.max(r.width,190)+'px'; var h=list.offsetHeight, w=list.offsetWidth, up=innerHeight-r.bottom<h+16&&r.top>h+16;
+        list.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px'; list.style.top=(up?r.top-h-8:r.bottom+8)+'px'; list.classList.toggle('up',up); }
+      function open(){ if(closeOpen) closeOpen(); if(document.activeElement!==btn) btn.focus(); place(); list.classList.add('show'); btn.setAttribute('aria-expanded','true'); var cur=-1; items.forEach(function(it,n){ if(it.i===sel.selectedIndex) cur=n; }); mark(Math.max(0,cur)); closeOpen=close; }
+      function close(){ list.classList.remove('show'); btn.setAttribute('aria-expanded','false'); btn.removeAttribute('aria-activedescendant'); if(closeOpen===close) closeOpen=null; }
+      function pick(k){ var i=items[k].i; if(sel.selectedIndex!==i){ sel.selectedIndex=i; sel.dispatchEvent(new Event('change',{bubbles:true})); } close(); btn.focus(); }
+      btn.addEventListener('click',function(){ list.classList.contains('show')?close():open(); });
+      btn.addEventListener('keydown',function(e){ var n=items.length, isOpen=list.classList.contains('show');
+        if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!isOpen){ open(); return; } mark((active+(e.key==='ArrowDown'?1:n-1)+n)%n); }
+        else if((e.key==='Home'||e.key==='End')&&isOpen){ e.preventDefault(); mark(e.key==='Home'?0:n-1); }
+        else if((e.key==='Enter'||e.key===' ')&&isOpen){ e.preventDefault(); pick(active); }
+        else if(e.key==='Escape'&&isOpen){ e.preventDefault(); close(); }
+        else if(e.key==='Tab'&&isOpen){ close(); }
+        else if(e.key.length===1&&/\S/.test(e.key)){ var c=e.key.toLowerCase(); for(var k=1;k<=n;k++){ var j=(Math.max(active,0)+k)%n; if(items[j].li.textContent.toLowerCase().indexOf(c)===0){ isOpen?mark(j):(open(),mark(j)); break; } } }
+      });
+      list.addEventListener('mousedown',function(e){ e.preventDefault(); });
+      list.addEventListener('click',function(e){ var li=e.target.closest('li'); if(li) items.forEach(function(it,k){ if(it.li===li) pick(k); }); });
+      list.addEventListener('mousemove',function(e){ var li=e.target.closest('li'); if(li) items.forEach(function(it,k){ if(it.li===li&&active!==k) mark(k); }); });
+      sel.focus=function(){ btn.focus(); };
+      new MutationObserver(function(){ btn.classList.toggle('bad',sel.classList.contains('bad')); btn.setAttribute('aria-invalid',sel.getAttribute('aria-invalid')||'false'); }).observe(sel,{attributes:true,attributeFilter:['class','aria-invalid']});
+      sel.addEventListener('change',sync);
+      if(sel.form) sel.form.addEventListener('reset',function(){ setTimeout(sync,0); });
+      sync();
+    });
+    document.addEventListener('mousedown',function(e){ if(closeOpen&&!e.target.closest('.cs-list,.cs-btn')) closeOpen(); });
+    addEventListener('scroll',function(){ if(closeOpen) closeOpen(); },{passive:true});
+    addEventListener('resize',function(){ if(closeOpen) closeOpen(); });
+  })();
+
+  /* FAQ: answers slide open and closed instead of jumping */
+  (function(){
+    if(reduce) return;
+    document.querySelectorAll('.faq details').forEach(function(d){
+      var sm=d.querySelector('summary'), anim=null;
+      sm.addEventListener('click',function(e){
+        e.preventDefault();
+        var from=d.offsetHeight, opening=!d.open||d.classList.contains('closing');
+        if(anim) anim.cancel();
+        d.classList.toggle('closing',!opening);
+        if(opening) d.open=true;
+        var to=opening?d.scrollHeight:sm.offsetHeight+(parseFloat(getComputedStyle(d).borderBottomWidth)||0);
+        d.style.overflow='hidden';
+        anim=d.animate({height:[from+'px',to+'px']},{duration:opening?460:360,easing:'cubic-bezier(.16,1,.3,1)'});
+        anim.onfinish=function(){ anim=null; d.style.overflow=''; if(!opening){ d.open=false; d.classList.remove('closing'); } };
+      });
+    });
   })();
 
   /* Gallery */
