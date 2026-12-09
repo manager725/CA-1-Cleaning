@@ -157,10 +157,19 @@ section{position:relative}
 .hero-img img,.hero-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;transform:scale(1.06);transition:transform 2.8s var(--out),opacity .9s ease}
 .ready .hero-img img,.ready .hero-img video{transform:scale(1)}
 .hero-img video{opacity:0}.hero-img video.on{opacity:1}
+.vid-ctl{position:absolute;z-index:3;right:clamp(20px,5vw,64px);bottom:112px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:fd .6s ease;transition:background-color .3s ease,transform .4s var(--out)}
+.vid-ctl[hidden]{display:none}
+.vid-ctl:hover{background:rgba(255,255,255,.2);transform:scale(1.06)}
+.vid-ctl:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.vid-ctl .r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.vid-ctl .trk{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.5}
+.vid-ctl .ring{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:132;transition:stroke-dashoffset .3s linear}
+.vid-ctl .ic{position:relative;width:14px;height:14px}
+.vid-ctl .ic-play{display:none}.vid-ctl.paused .ic-play{display:block}.vid-ctl.paused .ic-pause{display:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,15,29,.66) 0%,rgba(9,15,29,.42) 38%,rgba(9,15,29,.1) 70%,rgba(9,15,29,0) 100%),linear-gradient(180deg,rgba(9,15,29,.4) 0%,rgba(9,15,29,0) 24%,rgba(9,15,29,0) 64%,rgba(9,15,29,.45) 100%)}
 .hero-in{position:relative;z-index:2;width:100%;padding:150px 0 140px}
-.hero h1{color:#fff;font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,1.4rem + 2.8vw,4.1rem);line-height:1.04;letter-spacing:-.01em;max-width:12em;text-shadow:0 2px 30px rgba(9,15,29,.25)}
-.hero h1 em{font-style:italic;color:#D3E3FF}
+.hero h1{color:#fff;font-family:var(--head);font-weight:500;font-size:clamp(2.45rem,1.3rem + 2.9vw,4.2rem);line-height:1.03;letter-spacing:-.045em;max-width:12em;text-shadow:0 2px 30px rgba(9,15,29,.28)}
+.hero h1 em{font-family:var(--display);font-style:italic;font-weight:400;font-size:1.12em;line-height:.9;letter-spacing:-.01em;color:#D3E3FF}
 .hero .ln{padding-bottom:.14em;margin-bottom:-.14em}
 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .ln>span{display:block;transform:translateY(108%)}
@@ -172,6 +181,8 @@ section{position:relative}
 .hero-btns .btn-white::before{background:var(--ink)}
 .hero-btns .btn-white .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;transition:transform .5s var(--out)}
 .hero-btns .btn-white:hover .ico{transform:rotate(-45deg)}
+.hero-btns .ico.dn svg{transform:rotate(90deg)}
+.hero-btns .btn-white:hover .ico.dn{transform:translateY(3px)}
 .hero-btns .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .hero-facts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:38px;font-size:.84rem;letter-spacing:.01em;color:rgba(255,255,255,.76);opacity:0}
 .hero-facts>span+span::before{content:"";display:inline-block;width:4px;height:4px;margin-right:26px;border-radius:50%;background:rgba(255,255,255,.45);vertical-align:middle}
@@ -210,9 +221,10 @@ section{position:relative}
 .m-item h3{color:#fff;font-size:1.3rem;margin-bottom:8px}
 .m-item p{font-size:.92rem;color:rgba(255,255,255,.8);max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--out),opacity .4s ease}
 .m-item:hover p,.m-item:focus-visible p{max-height:90px;opacity:1}
-.m-go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:.88rem;font-weight:600}
-.m-go svg{width:15px;height:15px;transition:transform .5s var(--out)}
-.m-item:hover .m-go svg{transform:translateX(5px)}
+.m-go{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(11,18,32,.38);border:1px solid rgba(255,255,255,.3);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .35s ease,color .35s ease,transform .5s var(--out)}
+.m-go svg{width:16px;height:16px;transform:rotate(-45deg);transition:transform .5s var(--out)}
+.m-item:hover .m-go{background:#fff;color:var(--ink)}
+.m-item:hover .m-go svg{transform:rotate(0)}
 @media (hover:none){.m-item p{max-height:none;opacity:1}}
 .also{margin-top:clamp(48px,6vw,72px);padding-top:26px;border-top:1px solid var(--line);font-size:1rem;max-width:56em}
 .also b{color:var(--ink);font-weight:600}
@@ -437,46 +449,81 @@ details.closing .pm::after{transform:rotate(90deg)}
 .faq .ans{padding:0 48px 28px 0;font-size:1.02rem;animation:fd .5s ease}
 @keyframes fd{from{opacity:0;transform:translateY(-6px)}}
 
-/* Quote */
-.q-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px 96px;align-items:start}
-.q-grid p.lead{margin:22px 0 44px;font-size:1.06rem;max-width:26em}
-.bigphone{display:inline-block;font-family:var(--head);font-weight:600;font-size:clamp(2.3rem,1.4rem + 2.6vw,3.8rem);letter-spacing:-.045em;line-height:1;color:#fff;text-decoration:none;background:linear-gradient(#fff,#fff) 0 100%/0 1px no-repeat;padding-bottom:8px;transition:background-size .8s var(--ease)}
-.bigphone:hover{background-size:100% 1px}
-.q-meta{list-style:none;padding:0;margin:48px 0 0;border-top:1px solid rgba(255,255,255,.15)}
-.q-meta li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:.96rem}
-.q-meta span{color:#7F889A}
-.q-meta a,.q-meta b{color:#fff;font-weight:500;text-decoration:none}
-.q-meta a:hover{text-decoration:underline}
-.form h3{font-size:1.7rem;margin-bottom:6px}
-.form .req{font-size:.9rem;color:#7F889A;margin-bottom:34px}
-fieldset{border:0;margin:0 0 30px;padding:0}
-legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
-.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 20px}
-.pick{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer;color:#D5DAE3;font-size:.95rem}
+/* Quote: contact details beside a form card */
+#quote{background:radial-gradient(55% 45% at 6% 0%,rgba(3,64,160,.34) 0%,rgba(3,64,160,0) 70%),radial-gradient(40% 35% at 100% 100%,rgba(127,196,255,.08) 0%,rgba(127,196,255,0) 70%),var(--ink)}
+.q-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:48px clamp(40px,6vw,96px);align-items:start}
+.q-info{position:sticky;top:112px}
+#quote h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,1.6rem + 3vw,4.6rem);line-height:1.02;letter-spacing:-.01em}
+#quote h2 em{font-style:italic;color:#D3E3FF}
+.q-grid p.lead{margin:20px 0 34px;font-size:1.06rem;max-width:26em}
+.q-cards{display:grid;gap:10px}
+.q-card{display:flex;align-items:center;gap:16px;padding:15px 18px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);color:#fff;text-decoration:none;transition:background-color .35s ease,border-color .35s ease,transform .5s var(--out)}
+a.q-card:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+.q-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:rgba(127,196,255,.12);color:#9DCCFF}
+.q-ic svg{width:20px;height:20px}
+.q-txt{display:flex;flex-direction:column;min-width:0}
+.q-txt small{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7F889A}
+.q-txt b{font-weight:500;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q-card.main .q-txt b{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,1.3rem + 1vw,2.2rem);line-height:1.1;letter-spacing:-.01em}
+.q-card .go{margin-left:auto;width:18px;height:18px;flex:none;color:#7F889A;transition:transform .5s var(--out),color .3s ease}
+a.q-card:hover .go{transform:translateX(4px);color:#fff}
+.q-trust{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.q-pill{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:#C9D0DC;font-size:.86rem;text-decoration:none;transition:border-color .3s ease,background-color .3s ease}
+.q-pill:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
+.q-pill .stars{margin:0}
+.q-pill b{color:#fff;font-weight:600}
+.ic-btn{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);color:#D5DAE3;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.ic-btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+.ic-btn svg{width:17px;height:17px}
+.form{position:relative;padding:clamp(24px,3.4vw,44px);border-radius:24px;background:linear-gradient(180deg,#131D31 0%,#0F1829 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 50px 100px -50px rgba(0,0,0,.85)}
+.f-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.08)}
+.form h3{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,1.4rem + 1vw,2.3rem);letter-spacing:-.01em}
+.form .req{font-size:.85rem;color:#7F889A}
+fieldset{border:0;margin:0 0 28px;padding:0;min-width:0}
+legend{padding:0}
+.stp-h{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:#fff;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.stp{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:.72rem;letter-spacing:0}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{position:relative;display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#D5DAE3;font-size:.92rem;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color .3s ease,border-color .3s ease,color .3s ease,transform .2s ease}
+.pick:hover{border-color:rgba(255,255,255,.38)}
+.pick:active{transform:scale(.97)}
 .pick input{position:absolute;opacity:0;width:1px;height:1px}
-.pick i{width:18px;height:18px;border:1px solid rgba(255,255,255,.4);flex:none;display:grid;place-items:center;transition:background-color .25s ease,border-color .25s ease}
-.pick i::after{content:"";width:8px;height:8px;background:var(--ink);transform:scale(0);transition:transform .3s var(--out)}
-.pick input:checked+i{background:#fff;border-color:#fff}
+.pick i{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);transition:background-color .3s ease,border-color .3s ease}
+.pick i::after{content:"";width:10px;height:10px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;transform:scale(0);transition:transform .35s var(--out)}
+.pick:has(input:checked){background:#fff;border-color:#fff;color:var(--ink)}
+.pick input:checked+i{background:var(--blue);border-color:var(--blue)}
 .pick input:checked+i::after{transform:scale(1)}
-.pick input:focus-visible+i{outline:2px solid #fff;outline-offset:3px}
-.pick:hover i{border-color:#fff}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}
-.fld{position:relative;padding-top:22px}
+.pick:has(input:focus-visible){outline:2px solid #7FC4FF;outline-offset:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{position:relative}
 .fld.full{grid-column:1/-1}
-.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:1.05rem;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);border-radius:0;padding:12px 0;min-height:52px;transition:border-color .4s ease}
-.fld textarea{min-height:92px;resize:vertical}
-.fld select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='1.5' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center;background-size:18px}
+.fld input,.fld select,.fld textarea{display:block;width:100%;font:inherit;font-size:1rem;color:#fff;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:25px 16px 8px;min-height:60px;transition:border-color .3s ease,background-color .3s ease,box-shadow .3s ease}
+.fld textarea{min-height:124px;resize:vertical;padding-top:30px;line-height:1.5}
+.fld select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px}
 .fld select option{color:var(--ink)}
-.fld label{position:absolute;left:0;top:34px;color:#8D96A8;pointer-events:none;transform-origin:left top;transition:transform .45s var(--out),color .3s ease}
-.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label,.fld.sel label{transform:translateY(-30px) scale(.82);color:#A9B1C1}
-.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:#fff}
-.fld.bad input{border-color:#FF8E8E}
+.fld label{position:absolute;left:17px;top:19px;max-width:calc(100% - 34px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8D96A8;pointer-events:none;transform-origin:left top;transition:transform .4s var(--out),color .3s ease}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label,.fld.sel label{transform:translateY(-11px) scale(.76);color:#9AA6BA}
+.fld input:hover,.fld textarea:hover,.fld select:hover{border-color:rgba(255,255,255,.22)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:rgba(127,196,255,.75);background:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(3,64,160,.35)}
+.fld.bad input{border-color:#FF8E8E;box-shadow:0 0 0 4px rgba(255,142,142,.12)}
 .err{display:block;color:#FF9C9C;font-size:.85rem;margin-top:6px}.err:empty{display:none}
-.f-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:38px}
-.f-foot small{font-size:.88rem;color:#7F889A;max-width:22em}
+.f-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
+.f-foot small{display:flex;align-items:center;gap:10px;flex:1 1 220px;font-size:.86rem;color:#7F889A}
+.f-foot .btn{flex:none}
+.f-foot small svg{width:16px;height:16px;flex:none;color:#7FC4FF}
+.btn-send{border-radius:999px;min-height:56px;padding:0 7px 0 26px;gap:16px}
+.btn-send::before{background:#E8F1FF!important}
+.btn-send:hover{color:var(--ink)!important;border-color:#E8F1FF!important}
+.btn-send .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;transition:transform .5s var(--out)}
+.btn-send:hover .ico{transform:rotate(-45deg)}
 .sent{display:none}.sent.show{display:block;animation:fd .6s ease}
-.sent h3{font-size:2rem;margin-bottom:14px}
-.sent p{margin-bottom:28px;color:#C9CFDA}
+.sent-ic{display:grid;place-items:center;width:64px;height:64px;margin-bottom:22px;border-radius:50%;background:rgba(74,222,128,.12);color:#4ADE80}
+.sent-ic svg{width:30px;height:30px}
+.sent-ic path{stroke-dasharray:24;stroke-dashoffset:24}
+.sent.show .sent-ic path{animation:draw .6s var(--out) .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sent h3{margin-bottom:12px}
+.sent p{max-width:30em;margin-bottom:26px;color:#C9CFDA}
 
 /* Dropdowns: an animated menu over the native select (mouse and trackpad devices) */
 .cs{position:relative}
@@ -489,10 +536,11 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
 .cs-btn:focus{outline:none}
 .cs-btn:focus-visible,.cs-btn[aria-expanded="true"]{border-color:var(--blue)}
 .cs-btn.bad{border-color:var(--red)}
-.fld .cs-btn{min-height:52px;padding:12px 26px 12px 0;font-size:1.05rem;color:#fff;border-bottom-color:rgba(255,255,255,.3)}
+.fld .cs-btn{min-height:60px;padding:25px 44px 8px 16px;font-size:1rem;color:#fff;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;transition:border-color .3s ease,background-color .3s ease,box-shadow .3s ease}
 .fld .cs-btn.is-ph{color:#8D96A8}
-.fld .cs-btn::after{color:#fff}
-.fld .cs-btn:focus-visible,.fld .cs-btn[aria-expanded="true"]{border-color:#fff}
+.fld .cs-btn::after{right:16px;color:#fff}
+.fld .cs-btn:hover{border-color:rgba(255,255,255,.22)}
+.fld .cs-btn:focus-visible,.fld .cs-btn[aria-expanded="true"]{border-color:rgba(127,196,255,.75);background:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(3,64,160,.35)}
 .cs-list{position:fixed;top:0;left:0;z-index:300;margin:0;padding:6px;list-style:none;max-height:min(330px,60vh);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:14px;box-shadow:0 26px 60px -22px rgba(11,18,32,.5),0 0 0 1px rgba(11,18,32,.07);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:50% 0;transition:opacity .16s ease,transform .26s var(--out),visibility 0s linear .26s}
 .cs-list.up{transform:translateY(8px) scale(.97);transform-origin:50% 100%}
 .cs-list.show{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .38s var(--out),visibility 0s}
@@ -510,40 +558,48 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
 .drawer>a:hover{color:#BFD6FF}
 
 /* Footer */
-.site-footer{background:#070B14;color:#8D96A8;overflow:hidden;border-top:1px solid rgba(255,255,255,.08)}
-.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding:80px 0 56px}
-.ft-brand p{font-size:.95rem;max-width:24em;margin:18px 0 22px}
-.ft-rev{display:inline-flex;align-items:center;gap:14px;padding:12px 18px 12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);text-decoration:none;transition:border-color .3s ease,background-color .3s ease}
-.ft-rev:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.04)}
-.ft-rev .stars{margin:0}
-.ft-rev span:last-child{display:flex;flex-direction:column;font-size:.82rem;color:#8D96A8;line-height:1.35}
-.ft-rev b{color:#fff;font-size:.95rem}
-.ft-top h4{margin:0 0 18px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6F7889}
-.ft-top ul{list-style:none;padding:0;margin:0;display:grid;gap:11px}
-.ft-top a{color:#D5DAE3;text-decoration:none;font-size:.96rem;transition:color .25s ease}
-.ft-top a:hover{color:#fff}
-.ft-contact li{display:grid;gap:2px}
-.ft-contact span{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:#6F7889}
-.ft-contact b{color:#D5DAE3;font-weight:500}
-.ft-logo{display:inline-grid;place-items:center;width:64px;height:64px;background:#fff;border-radius:12px}
-.ft-logo img{width:54px}
-.word{font-family:var(--head);font-weight:600;font-size:clamp(2.6rem,13.6vw,12.2rem);letter-spacing:-.06em;line-height:1;color:#fff;white-space:nowrap;overflow:hidden;padding-bottom:.14em;opacity:.95}
-.word span{display:inline-block;transform:translateY(55%);transition:transform 1.6s var(--out)}
+.site-footer{position:relative;background:#070B14;color:#8D96A8;overflow:hidden}
+.site-footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(127,196,255,0),rgba(127,196,255,.4),rgba(127,196,255,0))}
+.site-footer::after{content:"";position:absolute;left:50%;top:-260px;width:min(1100px,140vw);height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(3,64,160,.24),rgba(3,64,160,0));pointer-events:none}
+.ft-top{position:relative;z-index:1;display:grid;grid-template-columns:1.45fr 1fr 1fr 1.3fr;gap:48px;padding:clamp(64px,7vw,96px) 0 clamp(40px,5vw,64px)}
+.ft-id{display:inline-flex;align-items:center;gap:14px;color:#fff;text-decoration:none}
+.ft-logo{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50%;background:#fff}
+.ft-logo img{width:41px;height:auto}
+.ft-id b{display:block;font-family:var(--head);font-weight:600;font-size:1.15rem;letter-spacing:-.01em;line-height:1.15}
+.ft-id small{display:block;margin-top:3px;font-size:.6rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#7F889A}
+.ft-brand p{max-width:25em;margin:22px 0 26px;font-size:.95rem;line-height:1.7}
+.ft-social{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ft-top h4{margin:4px 0 20px;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6F7889}
+.ft-top ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ft-links a{color:#C9D0DC;font-size:.95rem;text-decoration:none;padding-bottom:2px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:color .3s ease,background-size .5s var(--ease)}
+.ft-links a:hover{color:#fff;background-size:100% 1px}
+.ft-contact{gap:14px!important}
+.ft-contact li{display:flex;align-items:center;gap:12px}
+.ft-contact .q-ic{width:38px;height:38px;border-radius:11px}
+.ft-contact .q-ic svg{width:17px;height:17px}
+.ft-contact .q-txt small{font-size:.68rem}
+.ft-contact a,.ft-contact b{color:#E1E6EE;font-size:.95rem;font-weight:500;text-decoration:none;transition:color .25s ease}
+.ft-contact a:hover{color:#fff}
+.word{position:relative;z-index:1;font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,16.6vw,15.4rem);letter-spacing:-.02em;line-height:1;white-space:nowrap;overflow:hidden;padding-bottom:.24em;margin:-.04em 0 -.1em}
+.word span{display:inline-block;padding-right:.06em;transform:translateY(55%);transition:transform 1.6s var(--out);background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.5) 48%,rgba(255,255,255,.05) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word em{font-style:italic}
 .word.in span{transform:none}
-.ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:24px 0 30px;border-top:1px solid rgba(255,255,255,.1);font-size:.86rem}
-.ft-legal{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
-.ft-bot a{color:#8D96A8;text-decoration:none}
+.ft-bot{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;padding:22px 0 28px;border-top:1px solid rgba(255,255,255,.08);font-size:.85rem}
+.ft-legal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.ft-bot a{color:#8D96A8;text-decoration:none;transition:color .25s ease}
 .ft-bot a:hover{color:#fff}
-.totop{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+.totop{display:inline-flex;align-items:center;gap:10px;padding:5px 5px 5px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14)}
+.totop i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);transition:background-color .3s ease,color .3s ease,transform .5s var(--out)}
 .totop svg{width:14px;height:14px;transform:rotate(-90deg)}
+.totop:hover i{background:#fff;color:var(--ink);transform:translateY(-2px)}
 /* Floating quote pill (desktop) */
 .fpill{position:fixed;left:50%;bottom:24px;z-index:65;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 26px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 18px 40px -16px rgba(11,18,32,.6);transform:translate(-50%,140%);transition:transform .7s var(--ease)}
 .fpill.show{transform:translate(-50%,0)}
 .fpill i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);transition:transform .5s var(--out)}
 .fpill:hover i{transform:rotate(-45deg)}
 .fpill svg{width:18px;height:18px}
-@media (max-width:1080px){.ft-top{grid-template-columns:1fr 1fr}}
-@media (max-width:700px){.fpill{display:none}.ft-top{grid-template-columns:1fr 1fr;gap:32px 20px}.ft-brand{grid-column:1/-1}.ft-legal{gap:14px}}
+@media (max-width:1080px){.ft-top{grid-template-columns:1fr 1fr}.q-info{position:static}}
+@media (max-width:700px){.fpill{display:none}.ft-top{grid-template-columns:1fr 1fr;gap:36px 20px}.ft-brand,.ft-contact-col{grid-column:1/-1}.ft-legal{gap:10px 18px}.ft-bot{flex-direction:column;align-items:flex-start}}
 
 .mbar{display:none}
 
@@ -566,7 +622,8 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
   .hbar{height:60px;padding:0 8px 0 10px}
   .logo .mark{width:40px;height:40px}.logo .mark img{width:30px}
   .hero-in{padding-top:120px;padding-bottom:96px}
-  .hero h1{font-size:clamp(2.3rem,10vw,2.9rem)}
+  .hero h1{font-size:clamp(2.2rem,9.4vw,2.75rem)}
+  .vid-ctl{top:80px;bottom:auto;right:18px;width:36px;height:36px}.vid-ctl .ic{width:12px;height:12px}
   .hero .pill{gap:10px;font-size:.66rem;letter-spacing:.14em}.hero .pill i{width:20px}
   .hero::after{background:linear-gradient(180deg,rgba(9,15,29,.5) 0%,rgba(9,15,29,.38) 40%,rgba(9,15,29,.84) 100%)}
   .hero-btns .btn{flex:1 1 200px}
@@ -574,10 +631,10 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
   .more{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr}
   .fact{padding:20px 18px}
-  .picks{grid-template-columns:1fr 1fr}
   .fields{grid-template-columns:1fr}
-  .f-foot .btn{width:100%}
-  .q-meta li{grid-template-columns:1fr;gap:2px}
+  .f-foot .btn{width:100%;justify-content:space-between}
+  .form{padding:24px 18px;border-radius:20px}
+  .pick{padding:9px 14px 9px 11px;font-size:.9rem}
   .slide .fr{height:360px}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
   .mbar .btn{min-height:50px;padding:0 12px}
@@ -598,6 +655,10 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
 <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></symbol>
 </defs></svg>
 
@@ -644,13 +705,14 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-img" id="heroImg"><img src="images/hero-video-poster.webp" srcset="images/hero-video-poster-800.webp 800w, images/hero-video-poster.webp 1344w" sizes="100vw" width="1344" height="768" fetchpriority="high" decoding="async" alt="CA-1 Cleaning technician squeegeeing a home window"><video class="hero-vid" id="heroVid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="hero-img" id="heroImg"><img src="images/hero-video-poster.webp" srcset="images/hero-video-poster-800.webp 800w, images/hero-video-poster.webp 1920w" sizes="100vw" width="1920" height="1098" fetchpriority="high" decoding="async" alt="CA-1 Cleaning technician squeegeeing a home window"><video class="hero-vid" id="heroVid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <button class="vid-ctl" id="vidCtl" type="button" aria-label="Pause background video" hidden><svg class="r" viewBox="0 0 44 44" aria-hidden="true"><circle class="trk" cx="22" cy="22" r="21"/><circle class="ring" cx="22" cy="22" r="21"/></svg><svg class="ic ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg><svg class="ic ic-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></button>
     <div class="hero-in"><div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="pill"><i></i>Family-owned &middot; San Jose, California</span>
         <h1 id="hero-title"><span class="ln"><span>Window cleaning</span></span><span class="ln"><span>and pressure washing</span></span><span class="ln"><span><em>in San Jose.</em></span></span></h1>
         <p class="sub">Streak-free windows, spotless driveways and clean solar panels for homes and businesses across San Jose, Los Gatos and Los Altos.</p>
-        <div class="hero-btns"><a class="btn btn-white" href="#quote">Book a cleaning<span class="ico"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a class="btn btn-ghost" href="tel:+14086464131"><svg aria-hidden="true"><use href="#i-phone"/></svg>(408) 646-4131</a></div>
+        <div class="hero-btns"><a class="btn btn-white" href="#services">Explore services<span class="ico dn"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a><a class="btn btn-ghost" href="tel:+14086464131"><svg aria-hidden="true"><use href="#i-phone"/></svg>(408) 646-4131</a></div>
         <div class="hero-facts"><span><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><b>5.0</b> on Google</span><span>Open <b>8 AM to 6 PM</b></span><span><b>Free</b>, no-obligation quotes</span></div>
       </div>
     </div></div>
@@ -686,7 +748,7 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
           <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Flexible scheduling</li>
           <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free, clear quotes</li>
         </ul>
-        <div class="ab-btns rise"><a class="btn btn-blue" href="#quote">Get a free quote</a><a class="btn btn-line" href="tel:+14086464131"><svg aria-hidden="true"><use href="#i-phone"/></svg>(408) 646-4131</a></div>
+        <div class="ab-btns rise"><a class="btn btn-blue" href="#work">See our recent jobs</a></div>
       </div>
     </div>
   </section>
@@ -708,10 +770,10 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
         <div class="f-txt rise"><div><span class="num">02</span><h3>Pressure washing</h3><p>Driveways, walkways, pavers, patios and house walls brought back to their original color, for homes and businesses.</p><ul><li>Driveways and pavers</li><li>Patios and walkways</li><li>House walls</li><li>Homes and businesses</li></ul></div><a class="ul" href="#quote" data-svc="Pressure washing">Get a pressure washing quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </article>
       <div class="more">
-        <a class="m-item rise" href="#quote" data-svc="Commercial window cleaning"><img src="images/commercial-window-cleaning-boom-lift.webp" srcset="images/commercial-window-cleaning-boom-lift-800.webp 800w, images/commercial-window-cleaning-boom-lift.webp 1672w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1672" height="941" loading="lazy" decoding="async" alt="Two technicians on a boom lift washing the glass of a commercial building" style="object-position:46% 50%"><div class="m-body"><h3>Commercial window cleaning</h3><p>Storefronts, offices and multi-story glass for businesses across the South Bay.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
-        <a class="m-item rise" href="#quote" data-svc="Solar panel cleaning"><img src="images/rooftop-solar-panel-cleaning.webp" srcset="images/rooftop-solar-panel-cleaning-800.webp 800w, images/rooftop-solar-panel-cleaning.webp 1672w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1672" height="941" loading="lazy" decoding="async" alt="Technician in a safety harness brushing rooftop solar panels, with the hills behind" style="object-position:22% 50%"><div class="m-body"><h3>Solar panel cleaning</h3><p>Dust and dirt removed so your panels can work at their best.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
-        <a class="m-item rise" href="#quote" data-svc="Post-construction cleaning"><img src="images/post-construction-window-cleaning.webp" srcset="images/post-construction-window-cleaning-800.webp 800w, images/post-construction-window-cleaning.webp 1536w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Window cleaner squeegeeing new black-framed windows on a modern home after construction" style="object-position:44% 50%"><div class="m-body"><h3>Post-construction cleaning</h3><p>Dust and debris cleared from new windows and surfaces after a remodel or new build.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
-        <a class="m-item rise" href="#quote" data-svc="Specialty floor cleaning"><img src="images/stone-tile-floor.webp" srcset="images/stone-tile-floor-800.webp 800w, images/stone-tile-floor.webp 1200w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1200" height="556" loading="lazy" decoding="async" alt="Clean travertine stone tile floor after a specialty floor cleaning" style="object-position:50% 50%"><div class="m-body"><h3>Specialty floor cleaning</h3><p>Deep cleaning for tile, grout and stone floors in homes and businesses.</p><span class="m-go">Get a quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+        <a class="m-item rise" href="#quote" data-svc="Commercial window cleaning"><img src="images/commercial-window-cleaning-boom-lift.webp" srcset="images/commercial-window-cleaning-boom-lift-800.webp 800w, images/commercial-window-cleaning-boom-lift.webp 1672w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1672" height="941" loading="lazy" decoding="async" alt="Two technicians on a boom lift washing the glass of a commercial building" style="object-position:46% 50%"><span class="m-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span><div class="m-body"><h3>Commercial window cleaning</h3><p>Storefronts, offices and multi-story glass for businesses across the South Bay.</p></div></a>
+        <a class="m-item rise" href="#quote" data-svc="Solar panel cleaning"><img src="images/rooftop-solar-panel-cleaning.webp" srcset="images/rooftop-solar-panel-cleaning-800.webp 800w, images/rooftop-solar-panel-cleaning.webp 1672w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1672" height="941" loading="lazy" decoding="async" alt="Technician in a safety harness brushing rooftop solar panels, with the hills behind" style="object-position:22% 50%"><span class="m-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span><div class="m-body"><h3>Solar panel cleaning</h3><p>Dust and dirt removed so your panels can work at their best.</p></div></a>
+        <a class="m-item rise" href="#quote" data-svc="Post-construction cleaning"><img src="images/post-construction-window-cleaning.webp" srcset="images/post-construction-window-cleaning-800.webp 800w, images/post-construction-window-cleaning.webp 1536w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Window cleaner squeegeeing new black-framed windows on a modern home after construction" style="object-position:44% 50%"><span class="m-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span><div class="m-body"><h3>Post-construction cleaning</h3><p>Dust and debris cleared from new windows and surfaces after a remodel or new build.</p></div></a>
+        <a class="m-item rise" href="#quote" data-svc="Specialty floor cleaning"><img src="images/stone-tile-floor.webp" srcset="images/stone-tile-floor-800.webp 800w, images/stone-tile-floor.webp 1200w" sizes="(max-width:700px) 100vw, (max-width:1080px) 50vw, 25vw" width="1200" height="556" loading="lazy" decoding="async" alt="Clean travertine stone tile floor after a specialty floor cleaning" style="object-position:50% 50%"><span class="m-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span><div class="m-body"><h3>Specialty floor cleaning</h3><p>Deep cleaning for tile, grout and stone floors in homes and businesses.</p></div></a>
       </div>
       <p class="also rise"><b>Also available:</b> gutter cleaning, shutter and blind cleaning, steam carpet cleaning, cleaning for realtors and property managers, and hauling.</p>
     </div>
@@ -720,27 +782,27 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
 
   <section class="home" aria-labelledby="home-title">
     <div class="wrap">
-      <div class="h-head"><div><span class="eyebrow">Exterior cleaning</span><h2 id="home-title" class="rise">Around your property, surface by surface</h2></div><div class="rise"><p>Glass, concrete and stone each need the right tools and technique. Our crew handles all of them for homes and businesses across San Jose, Los Gatos and Los Altos. Hover or tap a panel to open it.</p><a class="ul" href="#quote">Get an exterior cleaning quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+      <div class="h-head"><div><span class="eyebrow">Exterior cleaning</span><h2 id="home-title" class="rise">Around your property, surface by surface</h2></div><div class="rise"><p>Glass, concrete and stone each need the right tools and technique. Our crew handles all of them for homes and businesses across San Jose, Los Gatos and Los Altos. Hover or tap a panel to open it.</p></div></div>
       <div class="acc" id="acc">
         <article class="panel open"><img src="images/squeegee-home-window-closeup.webp" srcset="images/squeegee-home-window-closeup-800.webp 800w, images/squeegee-home-window-closeup.webp 1672w" sizes="(max-width:760px) 100vw, 65vw" width="1672" height="941" loading="lazy" decoding="async" alt="Window cleaner pulling a squeegee across a soapy home window in San Jose" style="object-position:38% 40%">
           <button class="p-hit" type="button" aria-expanded="true" aria-label="Show home windows"></button>
           <span class="p-label" aria-hidden="true">Home windows<i>01</i></span>
-          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Streak-free glass, inside and out</span><h3>Home windows</h3><div class="chips"><span>Inside and out</span><span>Second-story glass</span><span>Skylights</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Window cleaning">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Streak-free glass, inside and out</span><h3>Home windows</h3><div class="chips"><span>Inside and out</span><span>Second-story glass</span><span>Skylights</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Window cleaning">Get a window quote</a></div></div>
         </article>
         <article class="panel"><img src="images/downtown-storefront-glass-cleaning.webp" srcset="images/downtown-storefront-glass-cleaning-800.webp 800w, images/downtown-storefront-glass-cleaning.webp 1536w" sizes="(max-width:760px) 100vw, 65vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Technician cleaning a downtown storefront window with an extension pole" style="object-position:52% 45%">
           <button class="p-hit" type="button" aria-expanded="false" aria-label="Show storefronts and offices"></button>
           <span class="p-label" aria-hidden="true">Storefronts and offices<i>02</i></span>
-          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Clear glass your customers notice</span><h3>Storefronts and offices</h3><div class="chips"><span>Storefronts</span><span>Offices</span><span>Rental properties</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Commercial window cleaning">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Clear glass your customers notice</span><h3>Storefronts and offices</h3><div class="chips"><span>Storefronts</span><span>Offices</span><span>Rental properties</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Commercial window cleaning">Get a storefront quote</a></div></div>
         </article>
         <article class="panel"><img src="images/driveway-pressure-washing-van.webp" srcset="images/driveway-pressure-washing-van-800.webp 800w, images/driveway-pressure-washing-van.webp 1672w" sizes="(max-width:760px) 100vw, 65vw" width="1672" height="941" loading="lazy" decoding="async" alt="Pressure washing a concrete driveway in Los Gatos with the work van parked behind" style="object-position:34% 50%">
           <button class="p-hit" type="button" aria-expanded="false" aria-label="Show driveways and walkways"></button>
           <span class="p-label" aria-hidden="true">Driveways and walkways<i>03</i></span>
-          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Concrete brought back to its original color</span><h3>Driveways and walkways</h3><div class="chips"><span>Driveways</span><span>Walkways</span><span>Garage fronts</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Pressure washing">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Concrete brought back to its original color</span><h3>Driveways and walkways</h3><div class="chips"><span>Driveways</span><span>Walkways</span><span>Garage fronts</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Pressure washing">Get a driveway quote</a></div></div>
         </article>
         <article class="panel"><img src="images/cta-background.webp" srcset="images/cta-background-800.webp 800w, images/cta-background.webp 1536w" sizes="(max-width:760px) 100vw, 65vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Surface cleaner pressure washing a stone courtyard in front of a Spanish-style home" style="object-position:30% 50%">
           <button class="p-hit" type="button" aria-expanded="false" aria-label="Show patios and courtyards"></button>
           <span class="p-label" aria-hidden="true">Patios and courtyards<i>04</i></span>
-          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Stone, pavers and house walls</span><h3>Patios and courtyards</h3><div class="chips"><span>Patios</span><span>Pavers</span><span>House walls</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Pressure washing">Get a quote</a><a class="ul" href="tel:+14086464131">Call (408) 646-4131<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+          <div class="p-body"><span class="p-kick"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Stone, pavers and house walls</span><h3>Patios and courtyards</h3><div class="chips"><span>Patios</span><span>Pavers</span><span>House walls</span></div><div class="p-cta"><a class="btn btn-white" href="#quote" data-svc="Pressure washing">Get a patio quote</a></div></div>
         </article>
       </div>
     </div>
@@ -772,7 +834,7 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
 
   <section class="pad" aria-labelledby="diff-title" style="padding-bottom:0">
     <div class="wrap diff-grid">
-      <div><span class="eyebrow">See the difference</span><h2 id="diff-title" class="rise">Wipe it clean yourself</h2><p class="lead rise">This is how dusty, streaky glass looks before our crew arrives. Drag across the photo to see it after a CA-1 clean.</p><a class="btn btn-blue rise" href="#quote">Book a clean</a></div>
+      <div><span class="eyebrow">See the difference</span><h2 id="diff-title" class="rise">Wipe it clean yourself</h2><p class="lead rise">This is how dusty, streaky glass looks before our crew arrives. Drag across the photo to see it after a CA-1 clean.</p></div>
       <div class="glass rise" id="glass"><img id="gImg" src="images/window-cleaning-hillside-home.webp" srcset="images/window-cleaning-hillside-home-800.webp 800w, images/window-cleaning-hillside-home.webp 1536w" sizes="(max-width:1080px) 100vw, 55vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Sparkling glass on a hillside home after a CA-1 window cleaning"><canvas id="gCv" aria-hidden="true"></canvas><div class="g-meter"><span id="gLbl">Drag to clean</span><span class="trk"><i id="gFill"></i></span><button type="button" id="gBtn">Clean it for me</button></div></div>
     </div>
   </section>
@@ -815,23 +877,21 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
 
   <section class="pad dark" id="quote" aria-labelledby="quote-title">
     <div class="wrap q-grid">
-      <div>
+      <div class="q-info">
         <span class="eyebrow">Free quote</span>
-        <h2 id="quote-title" class="rise">Get your free quote</h2>
+        <h2 id="quote-title" class="rise">Get your <em>free</em> quote</h2>
         <p class="lead rise">Tell us what needs cleaning and where. We'll reply with a price and the times we can come.</p>
-        <a class="bigphone" href="tel:+14086464131">(408) 646-4131</a>
-        <ul class="q-meta">
-          <li><span>Email</span><a href="mailto:Ca1cleaning@yahoo.com">Ca1cleaning@yahoo.com</a></li>
-          <li><span>Hours</span><b>8:00 AM to 6:00 PM</b></li>
-          <li><span>Facebook</span><a href="https://www.facebook.com/profile.php?id=61560507020372" target="_blank" rel="noopener">CA-1 Cleaning</a></li>
-          <li><span>Reviews</span><a href="https://g.page/r/Cbzxa5y4WqfdEBM/review" target="_blank" rel="noopener">Leave us a Google review</a></li>
-        </ul>
+        <div class="q-cards rise">
+          <a class="q-card main" href="tel:+14086464131"><span class="q-ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span class="q-txt"><small>Call or text</small><b>(408) 646-4131</b></span><svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="q-card" href="mailto:Ca1cleaning@yahoo.com"><span class="q-ic"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="q-txt"><small>Email</small><b>Ca1cleaning@yahoo.com</b></span><svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="q-card"><span class="q-ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span class="q-txt"><small>Hours</small><b>8:00 AM to 6:00 PM</b></span></div>
+        </div>
+        <div class="q-trust rise"><a class="q-pill" href="https://g.page/r/Cbzxa5y4WqfdEBM/review" target="_blank" rel="noopener"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span><b>5.0</b> on Google &middot; Leave a review</span></a><a class="ic-btn" href="https://www.facebook.com/profile.php?id=61560507020372" target="_blank" rel="noopener" aria-label="CA-1 Cleaning on Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a></div>
       </div>
       <div class="form">
         <form id="qform" action="https://formsubmit.co/Ca1cleaning@yahoo.com" method="POST" novalidate><input type="hidden" name="_subject" value="New quote request from the website"><input type="hidden" name="_template" value="table"><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <h3>Request a quote</h3>
-          <p class="req">Fields marked * are required.</p>
-          <fieldset><legend>What do you need? *</legend>
+          <div class="f-head"><h3>Request a quote</h3><p class="req">Fields marked * are required.</p></div>
+          <fieldset><legend><span class="stp-h"><span class="stp">1</span>What do you need? *</span></legend>
             <div class="picks" id="picks">
               <label class="pick"><input type="checkbox" name="svc" value="Window cleaning"><i></i>Window cleaning</label>
               <label class="pick"><input type="checkbox" name="svc" value="Commercial window cleaning"><i></i>Commercial windows</label>
@@ -843,6 +903,7 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
               <label class="pick"><input type="checkbox" name="svc" value="Something else"><i></i>Something else</label>
             </div><span class="err" id="e-svc"></span>
           </fieldset>
+          <p class="stp-h"><span class="stp">2</span>Your details</p>
           <div class="fields">
             <div class="fld"><input id="f-name" name="name" placeholder=" " autocomplete="name"><label for="f-name">Name *</label><span class="err" id="e-name"></span></div>
             <div class="fld"><input id="f-phone" name="phone" type="tel" placeholder=" " inputmode="tel" autocomplete="tel"><label for="f-phone">Phone *</label><span class="err" id="e-phone"></span></div>
@@ -850,10 +911,10 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
             <div class="fld sel"><select id="f-city" name="city" data-cs><option value="">Choose a city</option><option>San Jose</option><option>Los Gatos</option><option>Los Altos</option><option>Campbell</option><option>Saratoga</option><option>Palo Alto</option><option>Morgan Hill</option><option>Other</option></select><label for="f-city">City (optional)</label></div>
             <div class="fld full"><textarea id="f-msg" name="msg" placeholder=" "></textarea><label for="f-msg">Number of windows, size of the driveway, preferred dates</label></div>
           </div>
-          <div class="f-foot"><small>We only use your details to reply to your request.</small><button class="btn btn-white" type="submit">Send quote request</button></div>
+          <div class="f-foot"><small><svg aria-hidden="true"><use href="#i-lock"/></svg>We only use your details to reply to your request.</small><button class="btn btn-white btn-send" type="submit">Send quote request<span class="ico"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button></div>
           <p class="err" id="e-send" role="alert"></p>
         </form>
-        <div class="sent" id="sent" tabindex="-1"><h3 id="sent-t">Thank you. Your request was sent.</h3><p id="sent-p">We'll call you shortly to confirm a price and a time that works for you.</p><button class="btn btn-ghost" type="button" id="again">Send another request</button></div>
+        <div class="sent" id="sent" tabindex="-1"><span class="sent-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3 id="sent-t">Thank you. Your request was sent.</h3><p id="sent-p">We'll call you shortly to confirm a price and a time that works for you.</p><button class="btn btn-ghost" type="button" id="again">Send another request</button></div>
       </div>
     </div>
   </section>
@@ -863,23 +924,22 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
   <div class="wrap">
     <div class="ft-top">
       <div class="ft-brand">
-        <span class="ft-logo"><img src="images/logo.webp" alt="CA-1 Cleaning Inc." width="54" height="49" loading="lazy"></span>
-        <p>Family-owned window cleaning, pressure washing and cleaning services for homes and businesses in San Jose and nearby cities.</p>
-        <a class="ft-rev" href="https://g.page/r/Cbzxa5y4WqfdEBM/review" target="_blank" rel="noopener"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span><b>5.0 on Google</b>Leave us a review</span></a>
+        <a class="ft-id" href="#top" aria-label="CA-1 Cleaning Inc. home"><span class="ft-logo"><img src="images/logo.webp" alt="" width="54" height="49" loading="lazy"></span><span><b>CA-1 Cleaning Inc.</b><small>San Jose &middot; California</small></span></a>
+        <p>Family-owned window cleaning, pressure washing and exterior cleaning for homes and businesses in San Jose and nearby cities.</p>
+        <div class="ft-social"><a class="q-pill" href="https://g.page/r/Cbzxa5y4WqfdEBM/review" target="_blank" rel="noopener"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span><b>5.0</b> on Google</span></a><a class="ic-btn" href="https://www.facebook.com/profile.php?id=61560507020372" target="_blank" rel="noopener" aria-label="CA-1 Cleaning on Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a></div>
       </div>
-      <div><h4>Services</h4><ul><li><a href="#services">Window cleaning</a></li><li><a href="#services">Commercial window cleaning</a></li><li><a href="#services">Pressure washing</a></li><li><a href="#services">Solar panel cleaning</a></li><li><a href="#services">Post-construction cleaning</a></li><li><a href="#services">Specialty floor cleaning</a></li></ul></div>
-      <div><h4>Service areas</h4><ul><li><a href="#areas">San Jose</a></li><li><a href="#areas">Los Gatos</a></li><li><a href="#areas">Los Altos</a></li><li><a href="#areas">Campbell</a></li><li><a href="#areas">Saratoga</a></li><li><a href="#areas">Palo Alto</a></li><li><a href="#areas">Morgan Hill</a></li></ul></div>
-      <div><h4>Contact</h4>
+      <nav class="ft-links" aria-label="Services"><h4>Services</h4><ul><li><a href="#services">Window cleaning</a></li><li><a href="#services">Commercial window cleaning</a></li><li><a href="#services">Pressure washing</a></li><li><a href="#services">Solar panel cleaning</a></li><li><a href="#services">Post-construction cleaning</a></li><li><a href="#services">Specialty floor cleaning</a></li></ul></nav>
+      <nav class="ft-links" aria-label="Service areas"><h4>Service areas</h4><ul><li><a href="#areas">San Jose</a></li><li><a href="#areas">Los Gatos</a></li><li><a href="#areas">Los Altos</a></li><li><a href="#areas">Campbell</a></li><li><a href="#areas">Saratoga</a></li><li><a href="#areas">Palo Alto</a></li><li><a href="#areas">Morgan Hill</a></li></ul></nav>
+      <div class="ft-contact-col"><h4>Contact</h4>
         <ul class="ft-contact">
-          <li><span>Phone</span><a href="tel:+14086464131">(408) 646-4131</a></li>
-          <li><span>Email</span><a href="mailto:Ca1cleaning@yahoo.com">Ca1cleaning@yahoo.com</a></li>
-          <li><span>Hours</span><b>8:00 AM to 6:00 PM</b></li>
-          <li><span>Follow</span><a href="https://www.facebook.com/profile.php?id=61560507020372" target="_blank" rel="noopener">Facebook</a></li>
+          <li><span class="q-ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span class="q-txt"><small>Phone</small><a href="tel:+14086464131">(408) 646-4131</a></span></li>
+          <li><span class="q-ic"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span class="q-txt"><small>Email</small><a href="mailto:Ca1cleaning@yahoo.com">Ca1cleaning@yahoo.com</a></span></li>
+          <li><span class="q-ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span class="q-txt"><small>Hours</small><b>8:00 AM to 6:00 PM</b></span></li>
         </ul>
       </div>
     </div>
-    <div class="word" id="word" aria-hidden="true"><span>CA-1 Cleaning</span></div>
-    <div class="ft-bot"><span>Copyright &copy; 2026 CA-1 Cleaning Inc. All rights reserved.</span><span class="ft-legal"><a href="https://ca-1cleaningservices.com/privacy-policy">Privacy policy</a><a href="https://ca-1cleaningservices.com/terms-and-conditions">Terms and conditions</a><a class="totop" href="#top">Back to top<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></span></div>
+    <div class="word" id="word" aria-hidden="true"><span>CA-1 <em>Cleaning</em></span></div>
+    <div class="ft-bot"><span>&copy; 2026 CA-1 Cleaning Inc. All rights reserved.</span><span class="ft-legal"><a href="https://ca-1cleaningservices.com/privacy-policy">Privacy policy</a><a href="https://ca-1cleaningservices.com/terms-and-conditions">Terms and conditions</a><a class="totop" href="#top">Back to top<i><svg aria-hidden="true"><use href="#i-arrow"/></svg></i></a></span></div>
   </div>
 </footer>
 
@@ -930,15 +990,19 @@ legend{color:#fff;font-weight:500;font-size:.95rem;margin-bottom:14px;padding:0}
   /* Hero video: starts once the page has loaded, so the cover image shows first. Plays muted on a loop and
      pauses while the hero is off screen. Skipped for reduced motion and data-saver or 2G connections. */
   (function(){
-    var v=document.getElementById('heroVid'), c=navigator.connection;
+    var v=document.getElementById('heroVid'), c=navigator.connection, ctl=document.getElementById('vidCtl'), ring=ctl.querySelector('.ring'), held=false, last=0;
     if(!v || reduce || (c && (c.saveData || /2g/.test(c.effectiveType||'')))) return;
     function play(){ var p=v.play(); if(p && p.catch) p.catch(function(){}); }
     function start(){
       v.muted=true;
       v.src=matchMedia('(max-width:760px)').matches ? 'videos/hero-mobile.mp4' : 'videos/hero.mp4';
-      v.addEventListener('playing', function(){ v.classList.add('on'); }, {once:true});
+      v.addEventListener('playing', function(){ v.classList.add('on'); ctl.hidden=false; }, {once:true});
       play();
-      if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) play(); else v.pause(); }); }).observe(v);
+      if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(!held) play(); } else v.pause(); }); }).observe(v);
+      ctl.addEventListener('click', function(){ held=!v.paused; if(held) v.pause(); else play(); });
+      function state(){ ctl.classList.toggle('paused', v.paused); ctl.setAttribute('aria-label', v.paused?'Play background video':'Pause background video'); }
+      v.addEventListener('play', state); v.addEventListener('pause', state);
+      v.addEventListener('timeupdate', function(){ var f=v.duration?v.currentTime/v.duration:0; ring.style.transition=f<last?'none':''; ring.style.strokeDashoffset=String(132*(1-f)); last=f; });
     }
     if(document.readyState==='complete') start(); else addEventListener('load', start);
   })();
