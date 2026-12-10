@@ -1,4 +1,4 @@
-# CA-1 Cleaning website
+# CA-1 Cleaning Inc. website
 
 Homepage for CA-1 Cleaning Inc., a family-owned window cleaning and pressure washing company in San Jose, California.
 
