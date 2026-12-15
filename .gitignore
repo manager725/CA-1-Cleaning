@@ -2,3 +2,7 @@
 .env*
 # original, uncompressed hero videos (the site uses videos/hero.mp4 and videos/hero-mobile.mp4)
 videos/CA-1*.mp4
+New images/
+images/_backup/
+qa-screenshots/
+/CA-1-*.mp4
