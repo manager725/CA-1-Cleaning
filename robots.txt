@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ca-1cleaningservices.com/sitemap.xml
